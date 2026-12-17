@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Standard 19 · FMGE Question Bank</title>
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--text:#14231f;--muted:#64756f;--line:#e2e9e6;--accent:#0f766e;--soft:#dcefeb;--ok:#15803d;--okbg:#e3f4e7;--bad:#be3b32;--badbg:#fbe7e5;--flag:#d97706}
+[data-theme=dark]{--bg:#0c1211;--card:#151e1c;--text:#e8efec;--muted:#93a49e;--line:#293531;--accent:#2dd4bf;--soft:#143632;--ok:#4ade80;--okbg:#12301d;--bad:#f87171;--badbg:#3b1918;--flag:#fbbf24}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:720px;margin:auto;padding:18px 16px 60px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--accent);color:var(--bg);display:grid;place-items:center;font-weight:800}
+.brand{font-weight:750;letter-spacing:-.3px;line-height:1.1}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:12px;letter-spacing:0}
+.sp{flex:1}
+button,input{font:inherit;color:inherit}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 15px;cursor:pointer;font-weight:600;transition:.15s}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.small{padding:7px 11px;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.login{max-width:410px;margin:9vh auto;text-align:center;padding:32px 24px}
+.login .logo{width:72px;height:72px;border-radius:22px;font-size:28px;margin:0 auto 16px}
+.login h1{font-size:30px;letter-spacing:-1px}
+.login p{color:var(--muted);margin:4px 0 24px}
+.login input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);outline:none;margin-bottom:12px;font-size:16px}
+.login input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--soft)}
+.login .btn{width:100%;padding:13px}
+.err{color:var(--bad);font-size:13px;min-height:22px;margin-top:6px}
+h2{font-size:23px;letter-spacing:-.5px}
+.sub{color:var(--muted);margin:2px 0 18px}
+.list{display:grid;gap:12px}
+.sec{display:flex;align-items:center;gap:14px;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;cursor:pointer;transition:.15s}
+.sec:hover{border-color:var(--accent);transform:translateY(-1px)}
+.num{width:48px;height:48px;flex:none;border-radius:14px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:750}
+.sec b{display:block}.sec span{font-size:13px;color:var(--muted)}
+.sec .go{margin-left:auto;font-size:22px;color:var(--accent)}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:14px;color:var(--muted)}
+.timer{font-variant-numeric:tabular-nums}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.q{font-size:18px;font-weight:600;margin-bottom:18px;white-space:pre-line}
+.qimg{max-width:100%;border-radius:12px;margin-bottom:16px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px;margin-top:10px;border-radius:14px;border:1.5px solid var(--line);background:transparent;cursor:pointer;transition:.15s}
+.opt i{width:32px;height:32px;flex:none;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px}
+.opt.on{border-color:var(--accent);background:var(--soft)}
+.opt.on i{background:var(--accent);color:var(--bg)}
+.opt.ok{border-color:var(--ok);background:var(--okbg);cursor:default}
+.opt.bad{border-color:var(--bad);background:var(--badbg);cursor:default}
+.nav{display:flex;gap:8px;margin-top:14px}
+.nav .btn{flex:1;padding:11px 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:7px;margin-top:12px}
+.dot{height:38px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:13px;font-weight:600}
+.dot.done{background:var(--soft);border-color:var(--soft)}
+.dot.flag{border-color:var(--flag);color:var(--flag)}
+.dot.cur{outline:2px solid var(--accent);outline-offset:1px}
+.label{font-size:13px;color:var(--muted);margin-top:24px}
+.score{text-align:center;padding:28px 20px}
+.ring{--p:0;width:170px;height:170px;border-radius:50%;margin:18px auto;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring div{width:142px;height:142px;border-radius:50%;background:var(--card);display:grid;place-content:center}
+.ring b{font-size:38px;line-height:1}.ring span{color:var(--muted);font-size:13px;margin-top:5px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}
+.stat{background:var(--bg);border-radius:14px;padding:10px 3px}
+.stat b{display:block;font-size:19px}.stat span{font-size:11px;color:var(--muted)}
+.tabs{display:flex;gap:7px;margin:24px 0 12px;flex-wrap:wrap}
+.tabs .btn.on{background:var(--soft);border-color:var(--accent)}
+.rev{margin-top:12px}
+.rev .q{font-size:16px;margin-bottom:6px}
+.exp{margin-top:12px;background:var(--bg);border-radius:12px;padding:12px;font-size:14px}
+.empty{text-align:center;color:var(--muted);padding:30px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script src="questions.js"></script>
+<script>
+const app=document.getElementById('app'), L='ABCDEFGH';
+const store={
+  get(k,d){try{return JSON.parse(localStorage.getItem('s19:'+k))??d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('s19:'+k,JSON.stringify(v))}catch(e){}}
+};
+let user=store.get('user',null), S=null, st=null, tick=null, filter='all';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const key=k=>k+':'+user+':'+S.id;
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function theme(t){document.documentElement.dataset.theme=t;store.set('theme',t)}
+theme(store.get('theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+function toggle(){theme(document.documentElement.dataset.theme==='dark'?'light':'dark')}
+function head(){return `<header><div class="logo">19</div><div class="brand">Standard 19<small>@${esc(user)}</small></div><div class="sp"></div>
+  <button class="btn small" onclick="toggle()" aria-label="Theme">◐</button><button class="btn small" onclick="logout()">Exit</button></header>`}
+
+function login(){
+  clearInterval(tick);
+  app.innerHTML=`<form class="card login" id="f"><div class="logo">19</div><h1>Standard 19</h1><p>FMGE Question Bank</p>
+  <input id="tg" placeholder="Your Telegram ID, e.g. @drname" autocomplete="off" autocapitalize="none">
+  <button class="btn primary">Start practicing →</button><div class="err" id="e"></div></form>`;
+  document.getElementById('f').onsubmit=ev=>{ev.preventDefault();
+    const v=document.getElementById('tg').value.trim().replace(/^@+/,'');
+    if(!/^\w{3,32}$/.test(v)){document.getElementById('e').textContent='Enter a valid Telegram username or ID';return}
+    user=v.toLowerCase();store.set('user',user);home()};
+}
+function logout(){user=null;store.set('user',null);login()}
+
+function home(){
+  clearInterval(tick);S=null;
+  app.innerHTML=head()+`<h2>Hi, ${esc(user)} 👋</h2><p class="sub">Choose a section to begin</p><div class="list">${
+  SECTIONS.map((s,i)=>{S=s;const p=store.get(key('prog'),null),b=store.get(key('best'),null);
+    let info=s.questions.length+' questions';
+    if(p)info+=p.done?' · Completed':' · In progress';
+    if(b!==null)info+=' · Best '+b+'%';
+    return `<button class="sec" onclick="openSec(${i})"><div class="num">${String(i+1).padStart(2,'0')}</div><div><b>${esc(s.title)}</b><span>${info}</span></div><div class="go">›</div></button>`}).join('')
+  }</div>`;S=null;
+}
+function fresh(){return{i:0,a:{},f:{},t:0,done:false}}
+function openSec(n){S=SECTIONS[n];st=store.get(key('prog'),null)||fresh();st.done?results():quiz()}
+function save(){store.set(key('prog'),st)}
+function quiz(){
+  clearInterval(tick);render();
+  tick=setInterval(()=>{if(document.hidden)return;st.t++;save();const e=document.querySelector('.timer');if(e)e.textContent='⏱ '+fmt(st.t)},1000);
+}
+function render(){
+  const n=S.questions.length,q=S.questions[st.i];
+  app.innerHTML=head()+`<div class="top"><button class="btn small" onclick="home()">‹ Sections</button><span>${st.i+1} / ${n}</span><span class="timer">⏱ ${fmt(st.t)}</span></div>
+  <div class="bar"><i style="width:${Object.keys(st.a).length/n*100}%"></i></div>
+  <div class="card"><div class="q">${esc(q.q)}</div>${q.image?`<img class="qimg" src="${esc(q.image)}" alt="">`:''}
+  ${q.options.map((o,k)=>`<button class="opt ${st.a[st.i]===k?'on':''}" onclick="pick(${k})"><i>${L[k]}</i><span>${esc(o)}</span></button>`).join('')}</div>
+  <div class="nav"><button class="btn" onclick="go(${st.i-1})" ${st.i?'':'disabled'}>← Back</button>
+  <button class="btn" onclick="flag()">${st.f[st.i]?'★ Marked':'☆ Mark'}</button>
+  ${st.i<n-1?`<button class="btn primary" onclick="go(${st.i+1})">Next →</button>`:`<button class="btn primary" onclick="submitSec()">Submit</button>`}</div>
+  <div class="label">Question map</div>
+  <div class="grid">${S.questions.map((_,j)=>`<button class="dot ${j in st.a?'done':''} ${st.f[j]?'flag':''} ${j===st.i?'cur':''}" onclick="go(${j})">${j+1}</button>`).join('')}</div>
+  <div class="nav"><button class="btn" onclick="submitSec()">Submit section</button></div>`;
+}
+function pick(k){if(st.a[st.i]===k)delete st.a[st.i];else st.a[st.i]=k;save();render()}
+function go(j){st.i=j;save();render();scrollTo(0,0)}
+function flag(){st.f[st.i]=!st.f[st.i];save();render()}
+function submitSec(){
+  const left=S.questions.length-Object.keys(st.a).length;
+  if(!confirm(left?`You have ${left} unanswered question(s). Submit anyway?`:'Submit this section?'))return;
+  st.done=true;save();
+  const p=Math.round(S.questions.filter((q,j)=>st.a[j]===q.answer).length/S.questions.length*100);
+  store.set(key('best'),Math.max(p,store.get(key('best'),0)));
+  filter='all';results();
+}
+function results(){
+  clearInterval(tick);
+  const Q=S.questions,type=j=>!(j in st.a)?'skip':st.a[j]===Q[j].answer?'ok':'bad';
+  const c={ok:0,bad:0,skip:0};Q.forEach((_,j)=>c[type(j)]++);
+  const p=Math.round(c.ok/Q.length*100),names={all:'All',ok:'Correct',bad:'Wrong',skip:'Skipped'};
+  const items=Q.map((q,j)=>({q,j})).filter(x=>filter==='all'||type(x.j)===filter);
+  app.innerHTML=head()+`<div class="top"><button class="btn small" onclick="home()">‹ Sections</button></div>
+  <div class="card score"><h2>${esc(S.title)} results</h2>
+  <div class="ring" style="--p:${p}"><div><b>${p}%</b><span>${c.ok} of ${Q.length} correct</span></div></div>
+  <p>${p>=75?'Excellent work 🎉':p>=50?'Above the 50% FMGE pass mark ✅':'Below the 50% FMGE pass mark. Review and retry 💪'}</p>
+  <div class="stats"><div class="stat"><b style="color:var(--ok)">${c.ok}</b><span>Correct</span></div>
+  <div class="stat"><b style="color:var(--bad)">${c.bad}</b><span>Wrong</span></div>
+  <div class="stat"><b>${c.skip}</b><span>Skipped</span></div>
+  <div class="stat"><b>${fmt(st.t)}</b><span>Time</span></div></div>
+  <button class="btn primary" onclick="retake()">Retake section</button></div>
+  <div class="tabs">${Object.keys(names).map(k=>`<button class="btn small ${k===filter?'on':''}" onclick="filter='${k}';results()">${names[k]}</button>`).join('')}</div>
+  ${items.length?items.map(({q,j})=>`<div class="card rev"><div class="label" style="margin:0 0 4px">Question ${j+1}${type(j)==='skip'?' · Skipped':''}</div><div class="q">${esc(q.q)}</div>
+  ${q.image?`<img class="qimg" src="${esc(q.image)}" alt="">`:''}
+  ${q.options.map((o,k)=>`<div class="opt ${k===q.answer?'ok':st.a[j]===k?'bad':''}"><i>${k===q.answer?'✓':st.a[j]===k?'✕':L[k]}</i><span>${esc(o)}</span></div>`).join('')}
+  ${q.explanation?`<div class="exp"><b>Explanation:</b> ${esc(q.explanation)}</div>`:''}</div>`).join(''):'<div class="empty">Nothing here</div>'}`;
+}
+function retake(){if(!confirm('Start this section again?'))return;st=fresh();save();quiz();scrollTo(0,0)}
+user?home():login();
+</script>
+</body>
+</html>
