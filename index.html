@@ -73,6 +73,10 @@ h2{font-size:23px;letter-spacing:-.5px}
 .empty{text-align:center;color:var(--muted);padding:30px}
 .foot{text-align:center;font-size:13px;color:var(--muted);margin-top:28px}
 .foot a{color:var(--accent);font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:12px;text-align:left;padding:10px 20px 10px 12px;border-radius:99px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.badge i{font-style:normal;font-size:32px;line-height:1}
+.badge b{display:block;color:var(--c);line-height:1.2}
+.badge span{font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -148,6 +152,14 @@ function submitSec(){
   store.set(key('best'),Math.max(p,store.get(key('best'),0)));
   filter='all';results();
 }
+const BADGES=[
+  [90,'👑','FMGE Legend','Bow down, the topper is here','#c98a04'],
+  [75,'🔥','FMGE Beast','These questions feared you','#ea580c'],
+  [60,'😎','Safe Zone Doctor','Start ordering that white coat','#0f766e'],
+  [50,'😮‍💨','Just Survived','A pass is a pass','#2563eb'],
+  [0,'💀','Code Blue','Revise, retake, revive','#d9534f']
+];
+function badge(p){const b=BADGES.find(x=>p>=x[0]);return `<div class="badge" style="--c:${b[4]}"><i>${b[1]}</i><div><b>${b[2]}</b><span>${b[3]}</span></div></div>`}
 function results(){
   clearInterval(tick);
   const Q=S.questions,type=j=>!(j in st.a)?'skip':st.a[j]===Q[j].answer?'ok':'bad';
@@ -157,7 +169,7 @@ function results(){
   app.innerHTML=head()+`<div class="top"><button class="btn small" onclick="home()">‹ Sections</button></div>
   <div class="card score"><h2>${esc(S.title)} results</h2>
   <div class="ring" style="--p:${p}"><div><b>${p}%</b><span>${c.ok} of ${Q.length} correct</span></div></div>
-  <p>${p>=75?'Excellent work 🎉':p>=50?'Above the 50% FMGE pass mark ✅':'Below the 50% FMGE pass mark. Review and retry 💪'}</p>
+  ${badge(p)}
   <div class="stats"><div class="stat"><b style="color:var(--ok)">${c.ok}</b><span>Correct</span></div>
   <div class="stat"><b style="color:var(--bad)">${c.bad}</b><span>Wrong</span></div>
   <div class="stat"><b>${c.skip}</b><span>Skipped</span></div>
