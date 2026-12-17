@@ -1,31 +1,62 @@
 // STANDARD 19 — question bank
-// To add a new section, copy a whole { id, title, questions } block.
-// "answer" is the position of the correct option: 0 = A, 1 = B, 2 = C, 3 = D
-// "explanation" and "image" are optional.
+// "answer": 0 = A, 1 = B, 2 = C, 3 = D. "explanation" and "image" are optional.
+// To add a new section, copy a whole { id, title, questions } block. Give it a new id.
 
 const SECTIONS = [
   {
-    id: "section-1",
+    id: "section-01",
     title: "Section 1",
     questions: [
-      {
-        q: "Which vitamin deficiency causes scurvy?",
-        options: ["Vitamin A", "Vitamin B12", "Vitamin C", "Vitamin D"],
-        answer: 2,
-        explanation: "Vitamin C is required for hydroxylation of proline and lysine in collagen synthesis."
-      },
-      {
-        q: "Which cranial nerve supplies the lateral rectus muscle?",
-        options: ["Oculomotor", "Trochlear", "Trigeminal", "Abducens"],
-        answer: 3,
-        explanation: "LR6: lateral rectus is supplied by the 6th cranial nerve."
-      },
-      {
-        q: "What is the drug of choice for anaphylaxis?",
-        options: ["IM adrenaline", "IV hydrocortisone", "Oral cetirizine", "IV atropine"],
-        answer: 0,
-        explanation: "Intramuscular adrenaline in the anterolateral thigh is first line."
-      }
+      {"q": "Magnesium sulphate for hypertension in pregnancy is given as a loading dose and a maintenance dose. Which regimen does it follow?", "options": ["Pritchard", "Jacobs", "Larry and Ferickson", "Williams"], "answer": 0},
+      {"q": "A doctor prescribed MgSO4 for eclampsia in pregnancy. A few hours later, deep tendon reflexes are present and respiration is 18/min. Present level: 3 mEq/L. What is the next best step?", "options": ["Antidote: calcium gluconate", "Continue the medication up to the therapeutic range", "Stop the medication and start it again", "Toxicity seen"], "answer": 1},
+      {"q": "In end organ damage related to hypertension in pregnancy, what is correct about AST/ALT levels compared to normal?", "options": ["Twice", "Three times", "Reduced to half", "No change"], "answer": 0},
+      {"q": "Mode of delivery in hypertension in pregnancy, irrespective of other conditions?", "options": ["Vaginal", "C-section", "Wait until term", "ARM"], "answer": 0},
+      {"q": "Long-term complication of PMOS?", "options": ["Osteoporosis", "Vitamin B6 deficiency", "Endometrial cancer", "Lafferol's syndrome"], "answer": 2},
+      {"q": "Most common cause of hirsutism in a young female?", "options": ["PMOS", "Idiopathic", "Cushing syndrome", "DM"], "answer": 0},
+      {"q": "Laparoscopic ovarian drilling is done for?", "options": ["Reducing androgens", "Infertility in a young female", "DM associated with PMOS", "Inducing ovulation when oral medication does not work"], "answer": 3},
+      {"q": "According to the Rotterdam criteria, how many criteria should at least be met for a confirmatory diagnosis of PMOS?", "options": ["2/3", "3/3", "1/3", "All of the above"], "answer": 0},
+      {"q": "What is the first-line management of PMOS?", "options": ["Clomiphene citrate for ovulation induction", "Metformin for DM", "Good diet and exercise", "OCP"], "answer": 2},
+      {"q": "Weight gain in PMOS is due to?", "options": ["DM", "Increase in sex hormones", "Anovulation", "Increased BMI"], "answer": 0},
+      {"q": "After an RTA, a patient is unable to recall names, while his Broca's and Wernicke's areas are normal. This is due to?", "options": ["Global aphasia", "Anomic aphasia", "Written aphasia", "Conduction aphasia"], "answer": 1},
+      {"q": "Naming and fluency are lost, while repetition and comprehension are present. Diagnosis?", "options": ["Transcortical motor aphasia", "Conduction aphasia", "Global aphasia", "Wernicke's aphasia"], "answer": 0},
+      {"q": "Jargon speech is seen in?", "options": ["Broca's aphasia", "Wernicke's aphasia", "Conduction aphasia", "Global aphasia"], "answer": 1},
+      {"q": "In emphysema, inward pulling is known as?", "options": ["Hoover's sign", "Miller sign", "Jackson sign", "Domers sign"], "answer": 0},
+      {"q": "Chronic bronchitis and emphysema are together known as COPD. If a patient has more bronchitis features, which type of COPD is it?", "options": ["Type A", "Type B", "Type C", "Type D"], "answer": 1},
+      {"q": "Which score is used as the COPD assessment tool according to GOLD criteria?", "options": ["DOG", "CAT", "TOMMY", "FISHY"], "answer": 1},
+      {"q": "What is best to increase the survival of a COPD patient?", "options": ["Continuous low-flow O2 therapy for 16 hrs", "ICS", "Stop smoking", "LABA + LAMA + ICS"], "answer": 2},
+      {"q": "Which device supplies the maximum O2 to a COPD patient?", "options": ["Nasal", "Oral", "Venturi", "Reservoir bag"], "answer": 3},
+      {"q": "What is correct about emphysema?", "options": ["Pink puffers", "Blue puffers", "Barrel chest", "Both A and C"], "answer": 3},
+      {"q": "In COPD, chronic hypoxia stimulates more haemoglobin synthesis to compensate. The resulting increased RBC production with hypertension is called?", "options": ["Gaisböck syndrome", "Gold syndrome", "Ride syndrome", "Z allele syndrome"], "answer": 0},
+      {"q": "Which type of emphysema is seen in smokers?", "options": ["Centriacinar", "Panacinar", "Paraseptal", "Distal"], "answer": 0},
+      {"q": "What is the posture in emphysema?", "options": ["Tripod", "Monopod", "Dipod", "Tetrapod"], "answer": 0},
+      {"q": "A supraclavicular focus in TB is known as?", "options": ["Assmann focus", "Puhl focus", "Rich focus", "Simon focus"], "answer": 1},
+      {"q": "Secondary activation of TB is not seen in?", "options": ["Liver", "Heart", "Pancreas", "Stomach"], "answer": 2},
+      {"q": "On examination of a child, growth hormone is increased due to altered negative feedback from IGF-1. Most probable diagnosis?", "options": ["Dwarfism", "Laron dwarfism", "Acromegaly", "Simon dwarfism"], "answer": 1},
+      {"q": "Which of the following is incorrect about acromegaly?", "options": ["Frontal bossing", "Sleep apnea", "Radial nerve compression", "Large tongue"], "answer": 2},
+      {"q": "In the treatment of acromegaly, which dopamine agonist is given to decrease prolactin?", "options": ["Bromocriptine", "Pegvisomant", "Octreotide", "Lanreotide"], "answer": 0},
+      {"q": "Which of the following is the most common cause of Addison's disease in India?", "options": ["HIV", "TB", "Sarcoidosis", "Meningitis"], "answer": 1},
+      {"q": "Nests of Zellballen are seen in?", "options": ["Adrenal insufficiency", "Chromaffinoma", "Cushing syndrome", "Cushing disease"], "answer": 1},
+      {"q": "Which of the following causes of Cushing syndrome is ACTH independent?", "options": ["Cushing disease", "Adrenal adenoma", "Small cell lung cancer", "Addison's disease"], "answer": 1},
+      {"q": "Gibson murmur is seen in?", "options": ["PDA", "PR", "AR", "Rheumatic fever"], "answer": 0},
+      {"q": "All murmurs decrease with Valsalva except?", "options": ["MI", "HOCM", "Stress cardiomyopathy", "Ventricular fibrillation"], "answer": 1},
+      {"q": "The storage form of iron is called?", "options": ["Ferritin", "Ferroportin", "Hephaestin", "Transferrin"], "answer": 0},
+      {"q": "Acquired cause of haemochromatosis?", "options": ["DM type 2", "Thalassemia major", "Rheumatic fever", "Cholelithiasis"], "answer": 1},
+      {"q": "Which of the following microorganisms causes iron deficiency anaemia?", "options": ["Fish tapeworm", "Ancylostoma duodenale", "Ascaris", "Filarial worm"], "answer": 1},
+      {"q": "Which infection will cause G6PD deficiency?", "options": ["Malaria", "Typhoid", "Cholera", "Dengue"], "answer": 0},
+      {"q": "Basophilic stippling is seen in?", "options": ["Megaloblastic anaemia", "Iron deficiency anaemia", "PNH", "Pernicious anaemia"], "answer": 0},
+      {"q": "Lead poisoning leads to?", "options": ["Sideroblastic anaemia", "B9 deficiency", "B6 deficiency", "B12 deficiency"], "answer": 0},
+      {"q": "TIBC is increased in?", "options": ["B9 deficiency", "Iron deficiency", "Anaemia of chronic disease", "B12 deficiency"], "answer": 1},
+      {"q": "Drug of choice for primary Conn syndrome?", "options": ["Aldo against", "Spironolactone", "Furosemide", "Mannitol"], "answer": 1},
+      {"q": "What is the drug of choice for hypertension with osteoporosis?", "options": ["Thiazides", "Loop diuretics", "ENaC blockers", "Mannitol"], "answer": 0},
+      {"q": "Drug of choice for esophageal variceal bleeding?", "options": ["Desmopressin", "Terlipressin", "Tolvaptan", "Conivaptan"], "answer": 1},
+      {"q": "Deva, a 24-year-old boy, goes to the Himalayas. After reaching a certain altitude he hyperventilates, so he takes acetazolamide, a sulfonamide derivative. What will be the side effect of this drug?", "options": ["Hypocalcaemia", "Increase in potassium", "Rashes", "Metabolic acidosis"], "answer": 2},
+      {"q": "Drug of choice for lithium-induced DI?", "options": ["Amiloride", "Glycerol", "Thiazides", "Eplerenone"], "answer": 0},
+      {"q": "Which of the following is a weak diuretic?", "options": ["Loop diuretics", "Thiazides", "ENaC blockers", "Carbonic anhydrase inhibitors"], "answer": 2},
+      {"q": "Which of the following is not seen in multiple myeloma?", "options": ["Russell body", "Flame cells", "Mulberry cells", "Hunter body"], "answer": 3},
+      {"q": "Most common Ig affected in multiple myeloma?", "options": ["IgG", "IgA", "IgM", "IgD"], "answer": 0},
+      {"q": "In multiple myeloma, flame cells are composed of?", "options": ["IgA deposition", "Plasma cell deposition", "IgG deposition", "IgM deposition"], "answer": 0},
+      {"q": "On serum protein electrophoresis, what is seen in multiple myeloma?", "options": ["M spike", "N spike", "O spike", "P spike"], "answer": 0},
+      {"q": "Gold standard for detection of antibodies in multiple myeloma?", "options": ["Immunofixation", "Flow cytometry", "Serum protein electrophoresis", "None of the above"], "answer": 0}
     ]
   }
 ];
